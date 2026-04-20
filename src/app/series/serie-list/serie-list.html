@@ -1,0 +1,56 @@
+<section class="series-page">
+  <header class="hero">
+    <img
+      class="hero-logo"
+      src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Angular_full_color_logo.svg"
+      alt="Angular logo"
+    />
+    <div>
+      <h1>TV Series</h1>
+      <p>Consulta las series y su informacion general.</p>
+    </div>
+  </header>
+
+  <div class="content-grid">
+    <div class="table-panel">
+      <table aria-label="Listado de series">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Channel</th>
+            <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (serie of series; track serie.id) {
+            <tr
+              (click)="selectSerie(serie)"
+              [class.selected]="selectedSerie?.id === serie.id"
+            >
+              <td>{{ serie.id }}</td>
+              <td>{{ serie.name }}</td>
+              <td>{{ serie.channel }}</td>
+              <td>{{ serie.seasons }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <p class="average">Seasons average: {{ averageSeasons | number: '1.0-2' }}</p>
+    </div>
+
+    @if (selectedSerie) {
+      <article class="detail-card" aria-label="Detalle de la serie">
+        <img [src]="selectedSerie.poster" [alt]="selectedSerie.name" />
+        <div class="detail-body">
+          <h2>{{ selectedSerie.name }}</h2>
+          <p>{{ selectedSerie.description }}</p>
+          <a [href]="selectedSerie.webpage" target="_blank" rel="noopener">
+            Mas informacion
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
