@@ -1,13 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>TallerAngular</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial 1</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <script src = "./src/app/series/serie-list/serie-list.js"></script>
 </head>
-<body>
-  <app-root></app-root>
+<body>    
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th scope = "col">#</th>
+                <th scope = "col">Nombre</th>
+                <th scope = "col">Canal</th>
+                <th scope = "col">Temporadas</th>
+                <th scope = "col">Descripcion</th>
+                <th scope = "col">Pagina Web</th>
+                <th scope = "col">Poster</th>
+            </tr>
+        </thead>
+
+        <tbody id="series-tbody">
+
+          <tbody>
+            <tr *ngFor="let s of series">
+              <td>{{ s.id }}</td>
+              <td>{{ s.name }}</td>
+              <td>{{ s.channel }}</td>
+              <td>{{ s.seasons }}</td>
+              <td>{{ s.description }}</td>
+              <td><a href="{{ s.link }}">Link</a></td>
+              <td><img src="{{ s.poster }}" alt="Poster de {{ s.name }}" width
+            </tr>
+  </tbody>
+
+        </tbody>
+    </table>
+
+
+
 </body>
 </html>
